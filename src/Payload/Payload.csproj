@@ -4,7 +4,7 @@
     <RootNamespace>Payload</RootNamespace>
     <TargetFrameworks>netstandard2.0;net461</TargetFrameworks>
     <AssemblyTitle>Payload</AssemblyTitle>
-    <VersionPrefix>2.2.1</VersionPrefix>
+    <VersionPrefix>2.2.2</VersionPrefix>
     <Version>2.2.1</Version>
     <Authors>Payload</Authors>
     <AssemblyName>Payload</AssemblyName>

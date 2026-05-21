@@ -167,16 +167,13 @@ namespace Payload.ARM
                         string post_data = JsonConvert.SerializeObject(
                             body, Formatting.None, jsonsettings);
 
-                        var bytes = Encoding.GetEncoding("iso-8859-1").GetBytes(post_data);
-
                         if (DEBUG)
                         {
                             Console.WriteLine("-------------------REQ-------------------");
                             Console.WriteLine(post_data);
                         }
 
-                        content = new ByteArrayContent(bytes);
-                        content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                        content = new StringContent(post_data, Encoding.UTF8, "application/json");
                     }
                 }
                 else

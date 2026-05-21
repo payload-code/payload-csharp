@@ -7,6 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Payload.Tests
@@ -241,6 +246,40 @@ namespace Payload.Tests
             });
 
             mock.Verify(m => m.ExecuteRequestAsync(It.IsAny<RequestMethods>(), It.IsAny<string>(), It.IsAny<ExpandoObject>()), Times.Once);
+        }
+
+        [Test]
+        public async Task test_create_request_body_uses_utf8_for_unicode_json()
+        {
+            const string expectedCustomerName = "ANDRÉ 東京";
+            const string expectedEmail = "unicode@example.com";
+
+            var handler = new MockHttpMessageHandler(
+                "{\"object\":\"customer\",\"id\":\"acct_test\",\"name\":\"ANDR\\u00C9 BEER\"}");
+            var session = new Payload.Session("test_secret_key")
+            {
+                ApiUrl = "https://example.test"
+            };
+            session._httpMessageHandler = handler;
+
+            await session.Customer.CreateAsync(new
+            {
+                name = expectedCustomerName,
+                email = expectedEmail,
+            });
+
+            ClassicAssert.AreEqual(RequestMethods.POST.ToString(), handler.CapturedRequest.Method.Method);
+            ClassicAssert.AreEqual("https://example.test/customers", handler.CapturedRequest.RequestUri.ToString());
+            ClassicAssert.AreEqual("application/json", handler.ContentType.MediaType);
+            ClassicAssert.AreEqual("utf-8", handler.ContentType.CharSet?.ToLowerInvariant());
+
+            var requestJson = new UTF8Encoding(false, true).GetString(handler.RequestBodyBytes);
+            var requestBody = JObject.Parse(requestJson);
+            var actualCustomerName = (string)requestBody["name"];
+            var actualEmail = (string)requestBody["email"];
+
+            ClassicAssert.AreEqual(expectedCustomerName, actualCustomerName);
+            ClassicAssert.AreEqual(expectedEmail, actualEmail);
         }
 
         [Test]

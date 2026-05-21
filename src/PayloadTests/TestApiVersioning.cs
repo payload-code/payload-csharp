@@ -1,36 +1,16 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System.Linq;
-using System.Net;
 using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace Payload.Tests
 {
     public class TestApiVersioning
     {
-        private class MockHttpMessageHandler : HttpMessageHandler
-        {
-            public HttpRequestMessage CapturedRequest { get; private set; }
-
-            protected override Task<HttpResponseMessage> SendAsync(
-                HttpRequestMessage request,
-                CancellationToken cancellationToken)
-            {
-                CapturedRequest = request;
-                var response = new HttpResponseMessage(HttpStatusCode.OK)
-                {
-                    Content = new StringContent("{\"object\":\"customer\",\"id\":\"cust_test123\"}")
-                };
-                return Task.FromResult(response);
-            }
-        }
-
         [Test]
         public void test_no_api_version_header_when_not_set()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"customer\",\"id\":\"cust_test123\"}");
             var session = new Payload.Session("test_key", apiVersion: null);
             session._httpMessageHandler = mockHandler;
 
@@ -44,7 +24,7 @@ namespace Payload.Tests
         [Test]
         public void test_api_version_header_with_other_headers()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"customer\",\"id\":\"cust_test123\"}");
             var session = new Payload.Session("test_key", apiVersion: "v2.0");
             session._httpMessageHandler = mockHandler;
 
@@ -66,7 +46,7 @@ namespace Payload.Tests
         [TestCase("v2.1")]
         public void test_different_api_version_values(string version)
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"customer\",\"id\":\"cust_test123\"}");
             var session = new Payload.Session("test_key", apiVersion: version);
             session._httpMessageHandler = mockHandler;
 
@@ -85,7 +65,7 @@ namespace Payload.Tests
         [TestCase("DELETE")]
         public void test_api_version_on_all_http_methods(string httpMethod)
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"customer\",\"id\":\"cust_test123\"}");
             var session = new Payload.Session("test_key", apiVersion: "v2.0");
             session._httpMessageHandler = mockHandler;
 
@@ -121,7 +101,7 @@ namespace Payload.Tests
         [Test]
         public void test_global_api_version_fallback()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"customer\",\"id\":\"cust_test123\"}");
             pl.ApiVersion = "v2.5";
             pl.DefaultSession._httpMessageHandler = mockHandler;
 

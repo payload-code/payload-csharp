@@ -1,36 +1,15 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
-using System.Net;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace Payload.Tests
 {
     public class TestARMObjectStatic
     {
-        private class MockHttpMessageHandler : HttpMessageHandler
-        {
-            public HttpRequestMessage CapturedRequest { get; private set; }
-
-            protected override Task<HttpResponseMessage> SendAsync(
-                HttpRequestMessage request,
-                CancellationToken cancellationToken)
-            {
-                CapturedRequest = request;
-                var response = new HttpResponseMessage(HttpStatusCode.OK)
-                {
-                    Content = new StringContent("{\"object\":\"list\",\"values\":[]}")
-                };
-                return Task.FromResult(response);
-            }
-        }
-
         [Test]
         public void test_all_sends_get_to_correct_endpoint()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -45,7 +24,7 @@ namespace Payload.Tests
         [Test]
         public void test_all_on_polymorphic_type_includes_filter()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -59,7 +38,7 @@ namespace Payload.Tests
         [Test]
         public void test_group_by_includes_query_param()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -74,7 +53,7 @@ namespace Payload.Tests
         [Test]
         public void test_order_by_includes_query_param()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -89,7 +68,7 @@ namespace Payload.Tests
         [Test]
         public void test_group_by_on_polymorphic_type_includes_filter()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -104,7 +83,7 @@ namespace Payload.Tests
         [Test]
         public void test_order_by_on_polymorphic_type_includes_filter()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
@@ -119,7 +98,7 @@ namespace Payload.Tests
         [Test]
         public void test_select_on_polymorphic_type_includes_filter()
         {
-            var mockHandler = new MockHttpMessageHandler();
+            var mockHandler = new MockHttpMessageHandler("{\"object\":\"list\",\"values\":[]}");
             var session = new Payload.Session("test_key");
             session._httpMessageHandler = mockHandler;
 
