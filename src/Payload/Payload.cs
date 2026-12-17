@@ -612,6 +612,46 @@ namespace Payload
             public Statement() : base() { }
         }
 
+        public class Dispute : ARMObjectBase<Dispute>
+        {
+            public override ARMObjectSpec GetSpec() => new ARMObjectSpec
+            {
+                Object = "dispute"
+            };
+            public Dispute(object obj) : base(obj) { }
+            public Dispute() : base() { }
+        }
+
+        public class DisputeStage : ARMObjectBase<DisputeStage>
+        {
+            public override ARMObjectSpec GetSpec() => new ARMObjectSpec
+            {
+                Object = "dispute_stage"
+            };
+            public DisputeStage(object obj) : base(obj) { }
+            public DisputeStage() : base() { }
+        }
+
+        public class DisputeResponse : ARMObjectBase<DisputeResponse>
+        {
+            public override ARMObjectSpec GetSpec() => new ARMObjectSpec
+            {
+                Object = "dispute_response"
+            };
+            public DisputeResponse(object obj) : base(obj) { }
+            public DisputeResponse() : base() { }
+        }
+
+        public class DisputeAttachment : ARMObjectBase<DisputeAttachment>
+        {
+            public override ARMObjectSpec GetSpec() => new ARMObjectSpec
+            {
+                Object = "dispute_attachment"
+            };
+            public DisputeAttachment(object obj) : base(obj) { }
+            public DisputeAttachment() : base() { }
+        }
+
 
         // ============================================
         // API V2 Objects
