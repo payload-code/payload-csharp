@@ -25,7 +25,7 @@ namespace Payload.Tests
                 type = "subscription",
                 customer_id = this.customer_account.id,
                 processing_id = this.processing_account.id,
-                charges = new pl.BillingCharge(new { type = "option_1", amount = 39.99 })
+                charges = new[] { new pl.BillingCharge(new { type = "option_1", amount = 39.99 }) }
             });
         }
 
